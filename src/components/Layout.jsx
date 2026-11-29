@@ -10,26 +10,33 @@ function getInitialTheme() {
   return 'light';
 }
 
+// The page is prerendered at build time, when the visitor's theme is unknown,
+// so the markup must not depend on it: both icons are always rendered and CSS
+// shows the right one from <html data-theme> (set before first paint by the
+// inline script in index.html). `theme` stays null until mounted so hydration
+// matches the prerendered HTML; the label then updates to the real theme.
 function ThemeToggle() {
-  const [theme, setTheme] = useState(getInitialTheme);
+  const [theme, setTheme] = useState(null);
 
   useEffect(() => {
+    setTheme(getInitialTheme());
+  }, []);
+
+  useEffect(() => {
+    if (!theme) return;
     document.documentElement.setAttribute('data-theme', theme);
     try {
       localStorage.setItem('theme', theme);
     } catch (e) {}
   }, [theme]);
 
-  const toggle = () => setTheme((t) => (t === 'dark' ? 'light' : 'dark'));
+  const toggle = () => setTheme((t) => ((t ?? getInitialTheme()) === 'dark' ? 'light' : 'dark'));
+  const label = theme ? `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode` : 'Toggle colour theme';
 
   return (
-    <button
-      className="theme-toggle"
-      onClick={toggle}
-      aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-      title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-    >
-      {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
+    <button className="theme-toggle" onClick={toggle} aria-label={label} title={label}>
+      <SunIcon className="icon-sun" />
+      <MoonIcon className="icon-moon" />
     </button>
   );
 }

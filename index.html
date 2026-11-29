@@ -37,6 +37,9 @@
         delete sessionStorage.redirect;
         if (redirect && redirect !== location.href) {
           history.replaceState(null, null, redirect);
+          // The prerendered markup below is for "/", not the restored URL:
+          // tell main.jsx to render from scratch rather than hydrate.
+          window.__spaRedirected = true;
         }
       })();
     </script>

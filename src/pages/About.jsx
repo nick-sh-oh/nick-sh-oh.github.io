@@ -27,7 +27,8 @@ const latest = [
 ];
 
 const socials = [
-  { label: 'Email', href: 'mailto:nick.sh.oh@socius.org', icon: MailIcon },
+  // No href: the address is shown obfuscated as plain text to deter scrapers.
+  { label: 'Email', text: 'nick [dot] sh [dot] oh [at] socius.org', icon: MailIcon },
   { label: 'GitHub', href: 'https://github.com/nick-sh-oh', icon: GitHubIcon },
   { label: 'X', href: 'https://x.com/nickshoh', icon: XIcon },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/nick-sh-oh/', icon: LinkedInIcon },
@@ -155,20 +156,27 @@ export default function About() {
       </section>
 
       <div className="socials">
-        {socials.map(({ label, href, icon: Icon }) => (
-          <a
-            key={label}
-            className="social-link"
-            href={href}
-            target={href.startsWith('mailto:') ? undefined : '_blank'}
-            rel="noopener noreferrer"
-            aria-label={label}
-            title={label}
-          >
-            <Icon />
-            <span>{label}</span>
-          </a>
-        ))}
+        {socials.map(({ label, href, text, icon: Icon }) =>
+          href ? (
+            <a
+              key={label}
+              className="social-link"
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={label}
+              title={label}
+            >
+              <Icon />
+              <span>{label}</span>
+            </a>
+          ) : (
+            <span key={label} className="social-link" title={label}>
+              <Icon />
+              <span>{text}</span>
+            </span>
+          ),
+        )}
       </div>
     </article>
   );
