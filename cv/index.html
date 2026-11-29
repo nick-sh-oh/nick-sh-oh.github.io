@@ -47,6 +47,9 @@
         delete sessionStorage.redirect;
         if (redirect && redirect !== location.href) {
           history.replaceState(null, null, redirect);
+          // The prerendered markup below is for "/", not the restored URL:
+          // tell main.jsx to render from scratch rather than hydrate.
+          window.__spaRedirected = true;
         }
       })();
     </script>
@@ -57,10 +60,10 @@
       async
       src="https://gc.zgo.at/count.js"
     ></script>
-    <script type="module" crossorigin src="/assets/index-C_DJD_2M.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-DqEOjnI3.css">
+    <script type="module" crossorigin src="/assets/index-Dr1ovc8M.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-qX6mD21D.css">
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><div class="site"><header class="site-header"><nav class="nav"><div class="nav-brand"><a class="" href="/">Nick (Seungheon) Oh</a></div><div class="nav-links"><a class="" href="/">About</a><a class="" href="/publications">Publications</a><a class="" href="/teaching">Teaching</a><a class="" href="/projects">Projects</a><a aria-current="page" class="active" href="/cv">CV</a><button class="theme-toggle" aria-label="Toggle colour theme" title="Toggle colour theme"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-sun"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button></div></nav></header><main class="content"><article class="page cv"><div class="cv-header"><div><h1>Curriculum Vitae</h1><p class="cv-updated">Last updated October 2026</p></div><a class="btn" href="/pdf/cv.pdf" target="_blank" rel="noopener noreferrer">Open / Download PDF ↗</a></div><div class="pdf-frame"><object data="/pdf/cv.pdf#view=FitH&amp;toolbar=0" type="application/pdf" width="100%" height="100%"><p>Your browser can’t display the embedded PDF.<!-- --> <a href="/pdf/cv.pdf" target="_blank" rel="noopener noreferrer">Open the CV in a new tab</a>.</p></object></div></article></main><footer class="site-footer"><span>© <!-- -->2026<!-- --> Nick (Seungheon) Oh</span><span class="footer-sep">·</span><span>Built with <a href="https://react.dev/">React</a> &amp;<!-- --> <a href="https://vitejs.dev/">Vite</a>, hosted on<!-- --> <a href="https://pages.github.com/">GitHub Pages</a></span></footer></div></div>
   </body>
 </html>
