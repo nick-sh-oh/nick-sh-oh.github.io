@@ -12,7 +12,7 @@ export const teachingNotes = [
     date: 'October – November 2026',
     dateISO: '2026-10-23',
     description:
-      'A lecture series spanning the social, behavioural, cognitive sciences, philosophy, and AI, asking what machines can teach us about minds. Twelve speakers over three Fridays at LSE (23 October, 6 and 13 November 2026), from Stanford, MIT, Penn, UCL, Utrecht, Oxford, Groningen, Princeton, Yale and LSE, followed by an Industry Day on 27 November with speakers from MatrAIx, Emergent Science, Resemblance Inc., Artificial Societies and MIT.',
+      'A lecture series spanning the social, behavioural, cognitive sciences, philosophy, and AI, asking what machines can teach us about minds. Twelve speakers over three Fridays at LSE (23 October, 6 and 13 November 2026), from Stanford, MIT, Penn, UCL, Utrecht, Oxford, Groningen, Princeton, Yale and LSE, followed by an Industry Day on 27 November with speakers from Artificial Societies, MatrAIx, MIT and Resemblance Inc.',
     thumbnail: {
       src: '/img/hai101_poster.jpg',
       alt: 'HAI101 poster: a painted portrait in profile with numbers scattered through the hair, the title Human x Artificial Intelligence, the tagline, and the LSE mark.',
@@ -24,12 +24,19 @@ export const teachingNotes = [
       { title: 'The Developing Language Model', speaker: 'Steven Feng', affiliation: 'Stanford', youtube: 'https://www.youtube.com/watch?v=LXTPT4RUmGQ' },
       { title: 'Neural Networks as Behavioural and Cognitive Proxy', speaker: 'Nick Oh', affiliation: 'LSE', youtube: 'https://www.youtube.com/watch?v=M7qRWlmQDww' },
       { title: 'Impact of AI on Human Expertise', speaker: 'Fernand Gobet', affiliation: 'LSE', youtube: 'https://www.youtube.com/watch?v=YMdvng7ingY' },
+      { title: 'Measuring Machine and Human Understanding', speaker: 'Helen Jin', affiliation: 'Penn', youtube: 'https://www.youtube.com/watch?v=MT-0amOT85A' },
+      { title: 'Testing for Consciousness in Artificial Minds', speaker: 'Megan Peters', affiliation: 'UCL', youtube: 'https://www.youtube.com/watch?v=3WWPJaNyixk' },
+      { title: 'Uncovering the General Structure of Model Transfer Between Sciences', speaker: 'Maximilian Noichl', affiliation: 'Utrecht', youtube: 'https://www.youtube.com/watch?v=YjSNEoL1H00' },
+      { title: 'Cognitive-Like Phenomena in Neural Learning', speaker: 'Matthia Sabatelli', affiliation: 'Groningen', youtube: 'https://www.youtube.com/watch?v=6FQP9TCtWGY' },
+      { title: 'Boundedly Rational Agents at Collective Scale', speaker: 'Nick Bishop', affiliation: 'Oxford', youtube: 'https://www.youtube.com/watch?v=UVeJnsN0IKY' },
+      { title: 'Are LLMs the Beginning or End of Cognitive Science?', speaker: 'Akshay Jagadish', affiliation: 'Princeton', youtube: 'https://www.youtube.com/watch?v=DsJ81DAYkxA' },
+      { title: 'Reliable Language Models Through the Lens of Metacognition', speaker: 'Gabrielle Kaili-May Liu', affiliation: 'Yale', youtube: 'https://www.youtube.com/watch?v=1E10htRvzeQ' },
+      { title: 'Simulating Humans to Train Safe AI', speaker: 'Felix Wallis', affiliation: 'Artificial Societies', youtube: 'https://www.youtube.com/watch?v=yvZer9_Tk0s' },
+      { title: 'AI as a Behavioural Scientist', speaker: 'Josh Levy', affiliation: 'Resemblance Inc.', youtube: 'https://www.youtube.com/watch?v=puhHDRMC6To' },
     ],
     links: {
       Website: 'https://socialscience.ai/',
-      Playlist: 'https://www.youtube.com/playlist?list=PLWM0TBrF7f4c',
-      Poster: '/pdf/hai101_poster.pdf',
-    },
+      Playlist: 'https://www.youtube.com/playlist?list=PLWM0TBrF7f4c',    },
   },
   {
     id: 'transformers-llms',
